@@ -75,15 +75,14 @@ async fn run(cli: Cli) -> Result<(), String> {
 
     let tls_acceptor = tls::load_acceptor(&config)?;
 
-    let user_agent = format!("oxyprobe/{}", env!("CARGO_PKG_VERSION"));
+    let user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0";
+
     let probe_client = reqwest::Client::builder()
-        .redirect(reqwest::redirect::Policy::none())
-        .user_agent(&user_agent)
+        .user_agent(user_agent)
         .build()
         .map_err(|err| format!("初始化 HTTP 探测客户端失败：{err}"))?;
     let raw_client = reqwest::Client::builder()
-        .redirect(reqwest::redirect::Policy::limited(5))
-        .user_agent(&user_agent)
+        .user_agent(user_agent)
         .build()
         .map_err(|err| format!("初始化子探针客户端失败：{err}"))?;
 

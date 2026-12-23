@@ -102,10 +102,9 @@ async fn http_attempt(
     status_spec: Option<&StatusSpec>,
 ) -> Result<(), String> {
     let send = client.get(url).timeout(timeout).send();
-    let response = match tokio::time::timeout(timeout, send).await {
-        Err(_) => return Err(timeout_error(timeout)),
-        Ok(Err(err)) => return Err(reqwest_error(err, timeout)),
-        Ok(Ok(response)) => response,
+    let response = match send.await {
+        Err(err) => return Err(reqwest_error(err, timeout)),
+        Ok(response) => response,
     };
 
     let status = response.status().as_u16();
