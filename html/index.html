@@ -92,22 +92,18 @@
               <div class="card-muted px-3.5 py-3">
                 <div class="text-[11px] text-muted-foreground">探针</div>
                 <div id="summary-probes" class="mt-1 font-mono text-lg font-semibold tabular-nums"></div>
-                <div id="summary-probes-hint" class="mt-0.5 truncate text-[11px] text-muted-foreground"></div>
               </div>
               <div class="card-muted px-3.5 py-3">
                 <div class="text-[11px] text-muted-foreground">目标</div>
                 <div id="summary-targets" class="mt-1 font-mono text-lg font-semibold tabular-nums"></div>
-                <div id="summary-targets-hint" class="mt-0.5 truncate text-[11px] text-muted-foreground"></div>
               </div>
               <div class="card-muted px-3.5 py-3">
                 <div class="text-[11px] text-muted-foreground">在线</div>
                 <div id="summary-online" class="mt-1 font-mono text-lg font-semibold tabular-nums"></div>
-                <div id="summary-online-hint" class="mt-0.5 truncate text-[11px] text-muted-foreground"></div>
               </div>
               <div class="card-muted px-3.5 py-3">
                 <div class="text-[11px] text-muted-foreground">需关注</div>
                 <div id="summary-attention" class="mt-1 font-mono text-lg font-semibold tabular-nums"></div>
-                <div id="summary-attention-hint" class="mt-0.5 truncate text-[11px] text-muted-foreground"></div>
               </div>
             </section>
             <div id="node-errors" class="mt-3 grid gap-1.5"></div>
@@ -172,7 +168,6 @@
           </div>
           <div class="min-w-0">
             <h1 id="admin-heading" class="truncate text-base font-medium"></h1>
-            <p id="admin-subheading" class="mt-0.5 text-[11px] text-muted-foreground"></p>
           </div>
           <div class="tabs-list mt-4" role="tablist" aria-label="管理分区">
             <button id="tab-targets" type="button" class="tab-trigger" role="tab" aria-selected="true">目标 <span id="tab-targets-count" class="text-[11px] text-muted-foreground"></span></button>
@@ -223,8 +218,7 @@
               <hr class="separator" />
               <div class="flex items-center justify-between gap-4">
                 <div class="space-y-0.5">
-                  <div class="text-sm font-normal">/raw 需要认证</div>
-                  <p class="text-xs text-muted-foreground">支持登录 Cookie 或 X-Admin-Password 请求头</p>
+                  <div class="text-sm font-normal">raw 鉴权</div>
                 </div>
                 <button id="raw-auth-switch" type="button" class="switch" role="switch" aria-checked="false" aria-label="/raw 需要认证"></button>
               </div>
@@ -237,8 +231,6 @@
                 <button id="default-interval-save" type="submit" class="btn btn-outline btn-sm">保存</button>
                 <span id="default-interval-preview" class="pb-1.5 text-xs text-muted-foreground"></span>
               </form>
-              <hr class="separator" />
-              <p id="listener-info" class="text-[11px] leading-5 text-muted-foreground"></p>
             </article>
           </section>
         </main>

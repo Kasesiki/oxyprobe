@@ -318,10 +318,6 @@ export function mountOverview(): void {
     data.nodes.forEach((node, index) => nodeColors.set(node.id, (index % 10) + 1))
 
     setText(byId("summary-probes"), String(data.nodes.length))
-    setText(
-      byId("summary-probes-hint"),
-      data.nodes.length <= 1 ? "仅本机" : `本机 + ${data.nodes.length - 1} 个子探针`
-    )
 
     const statuses = data.targets.map(groupStatus)
     const online = statuses.filter((status) => status === "up").length
@@ -332,22 +328,8 @@ export function mountOverview(): void {
     const attention = down + childErrors.length
 
     setText(byId("summary-targets"), String(data.targets.length))
-    setText(
-      byId("summary-targets-hint"),
-      data.targets.length === 0 ? "尚未添加" : "按目标合并各节点"
-    )
-    setText(byId("summary-online"), String(online))
-    setText(
-      byId("summary-online-hint"),
-      data.targets.length === 0 ? "暂无目标" : `${online} / ${data.targets.length}`
-    )
+    setText(byId("summary-online"), data.targets.length === 0 ? "暂无目标" : `${online} / ${data.targets.length}`)
     setText(byId("summary-attention"), String(attention))
-    setText(
-      byId("summary-attention-hint"),
-      attention === 0
-        ? "全部正常"
-        : `异常 ${down}${childErrors.length > 0 ? ` · 子探针 ${childErrors.length}` : ""}`
-    )
 
     syncNodeErrors(data)
 

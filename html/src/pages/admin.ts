@@ -384,10 +384,6 @@ export function mountAdmin(): void {
     const state = admin
     setBanner(bannerError)
     setText(byId("admin-heading"), state.probe_name || "探针管理")
-    setText(
-      byId("admin-subheading"),
-      `${state.bind} · HTTP ${state.http_port}${state.https_enabled ? ` · HTTPS ${state.https_port}` : ""}`
-    )
     setText(byId("tab-targets-count"), String(state.targets.length))
     setText(byId("tab-children-count"), String(state.children.length))
 
@@ -477,22 +473,6 @@ export function mountAdmin(): void {
     updateDefaultIntervalPreview()
     rawAuthSwitch.disabled = false
     rawAuthSwitch.setAttribute("aria-checked", state.raw_requires_auth ? "true" : "false")
-    const listenerText = [
-      `监听 ${state.bind}（IPv4/IPv6 双栈）`,
-      `HTTP ${state.http_port}（HTTP/1.1 + HTTP/2）`,
-      state.https_enabled
-        ? `HTTPS ${state.https_port}（ALPN h2）`
-        : `HTTPS ${state.https_port}（未启用）`,
-      state.https_enabled
-        ? state.hsts
-          ? `HSTS ${formatInterval(state.hsts_max_age_secs)}`
-          : "HSTS 关闭"
-        : null,
-      `子探针每 ${formatInterval(state.child_poll_interval_secs)} 拉取`,
-    ]
-      .filter((part): part is string => Boolean(part))
-      .join(" · ")
-    setText(byId("listener-info"), listenerText)
   }
 
   async function refreshAfterMutation(): Promise<void> {
