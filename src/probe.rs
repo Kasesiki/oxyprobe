@@ -46,9 +46,10 @@ pub async fn probe_target(client: &Client, target: &TargetConfig) -> ProbeOutcom
     };
     let mut raw_samples = Vec::with_capacity(PROBE_ATTEMPTS);
     let mut samples_ms = Vec::with_capacity(PROBE_ATTEMPTS);
-    let mut failures = Vec::new();
+    let mut last_failure = String::new();
 
-    for attempt in 1..=PROBE_ATTEMPTS {
+    let mut failure_len = 0;
+    while raw_samples.len() != PROBE_ATTEMPTS || failure_len == PROBE_ATTEMPTS {
         let started = Instant::now();
         let result = match target.kind {
             TargetKind::Http => {
@@ -67,24 +68,13 @@ pub async fn probe_target(client: &Client, target: &TargetConfig) -> ProbeOutcom
                 raw_samples.push(elapsed_ms);
                 samples_ms.push(round2(elapsed_ms));
             }
-            Err(error) => failures.push(format!(
-                "第 {attempt} 次：{error}（耗时 {:.0} ms）",
-                elapsed_ms
-            )),
+            Err(error) => {last_failure = error;failure_len+=1},
         }
     }
 
-    if !failures.is_empty() {
+    if raw_samples.is_empty() {
         return ProbeOutcome::Failure {
-            error: truncate_chars(
-                &format!(
-                    "{}/{} 次探测失败（{}）",
-                    failures.len(),
-                    PROBE_ATTEMPTS,
-                    failures.join("；")
-                ),
-                400,
-            ),
+            error: last_failure,
         };
     }
 
