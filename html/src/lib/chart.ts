@@ -244,24 +244,6 @@ export class ChartView {
     const plotWidth = Math.max(width - left - right, 20)
     const plotHeight = height - top - bottom
 
-    // When the probe has only a short history, fit the axis to the samples
-    // instead of squeezing them against the right edge of the selected range.
-    const requestedSpan = Math.max(windowEnd - windowStart, 1)
-    const dataSpan = dataEnd - dataStart
-    let xStart: number
-    let xEnd: number
-    if (dataSpan >= requestedSpan * 0.6) {
-      xStart = windowStart
-      xEnd = windowEnd
-    } else {
-      const minSpan = Math.max(60, Math.min(rangeSecs * 0.1, 3_600))
-      const span = Math.max(dataSpan, minSpan)
-      const center = (dataStart + dataEnd) / 2
-      xStart = center - span / 2
-      xEnd = center + span / 2
-    }
-    const domain = xEnd - xStart
-
     const targetPoints = Math.min(
       MAX_CHART_POINTS,
       Math.max(MIN_CHART_POINTS, Math.floor(plotWidth / 5))
@@ -269,6 +251,36 @@ export class ChartView {
     for (const source of prepared) {
       source.displayPoints = downsample(source.displayPoints, targetPoints)
     }
+
+    // Recompute the visible extent after downsampling so the first and last
+    // plotted samples land exactly on the left and right plot edges.
+    dataStart = Infinity
+    dataEnd = -Infinity
+    for (const source of prepared) {
+      for (const point of source.displayPoints) {
+        dataStart = Math.min(dataStart, point.at)
+        dataEnd = Math.max(dataEnd, point.at)
+      }
+    }
+    const dataSpan = dataEnd - dataStart
+    let xStart: number
+    let xEnd: number
+    if (dataSpan < rangeSecs) {
+      // The whole probe history is shorter than the selected range: ignore the
+      // range limit and spread all samples across the full plot width. A lone
+      // sample has no span, so anchor it at the right edge.
+      if (dataSpan > 0) {
+        xStart = dataStart
+        xEnd = dataEnd
+      } else {
+        xStart = dataEnd - 1
+        xEnd = dataEnd
+      }
+    } else {
+      xStart = windowStart
+      xEnd = windowEnd
+    }
+    const domain = xEnd - xStart
 
     const rawMin = Math.min(...successes)
     const rawMax = Math.max(...successes)
